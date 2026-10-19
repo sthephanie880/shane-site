@@ -19,7 +19,7 @@
     --cream: #faf4ea;
     --cream-deep: #f1e8d8;
     --ink: #2a1b12;
-    --ink-soft: #5a4636;
+    --ink-soft: #ae9a8a;
     --serif: 'Cormorant Garamond', serif;
     --sans: 'Jost', sans-serif;
   }
@@ -247,7 +247,7 @@
   /* ---------- Section shells ---------- */
   section { padding: 108px 0; }
   .section-cream { background: var(--cream); }
-  .section-deep { background: var(--brown-warm); color: var(--cream-deep); }
+  .section-deep { background: var(--cream); color: var(--ink); }
 
   .eyebrow {
     font-family: var(--serif);
@@ -256,7 +256,7 @@
     color: var(--gold-dim);
     margin-bottom: 10px;
   }
-  .section-deep .eyebrow { color: var(--gold-light); }
+  .section-deep .eyebrow { color: var(--bordeaux); }
 
   h2 {
     font-family: var(--serif);
@@ -311,7 +311,16 @@
   /* ---------- Collection / catalogue filtrable ---------- */
   .collection {
     text-align: center;
+    padding: 0 0 108px;
   }
+  .collection-header {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding: 108px max(24px, calc((100vw - 1100px) / 2)) 52px;
+    background: var(--brown-warm);
+    color: var(--cream-deep);
+  }
+  .collection-header .collection-note { color: rgba(250,244,234,0.82); }
   .collection .eyebrow { text-align: center; }
   .collection h2 { margin: 0 auto; text-align: center; }
   .collection-title {
@@ -322,7 +331,7 @@
   }
   .creations-title {
     margin: 56px auto 0;
-    color: var(--gold-light);
+    color: var(--bordeaux);
     font-family: var(--sans);
     font-size: 0.9rem;
     font-weight: 600;
@@ -332,8 +341,9 @@
   .collection-note {
     margin: 18px auto 0;
     max-width: 46ch;
-    color: rgba(250,244,234,0.72);
+    color: var(--ink-soft);
   }
+  .collection > .wrap > .collection-note:last-child { color: var(--brown-warm); }
 
   .collection-grid {
     display: grid;
@@ -345,10 +355,21 @@
     margin-right: auto;
     text-align: left;
   }
+  .cards-section { background: var(--cream-deep); }
+  .cards-section h2 { margin: 0 auto; text-align: center; color: var(--bordeaux); }
+  .cards-note { max-width: 48ch; margin: 18px auto 0; text-align: center; color: var(--ink-soft); }
+  .cards-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin: 42px auto 0; max-width: 900px; }
+  .card-design { border-bottom: 1px solid rgba(121,70,32,0.28); padding-bottom: 18px; }
+  .card-design img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .card-design h3 { margin-top: 14px; color: var(--bordeaux); font: 500 1.45rem var(--serif); }
+  .card-design p { margin-top: 5px; color: var(--ink-soft); font-size: .9rem; }
+  .card-design button { margin-top: 14px; padding: 9px 14px; border: 1px solid var(--bordeaux); background: transparent; color: var(--bordeaux); font: inherit; cursor: pointer; }
+  .card-design button:hover { background: var(--bordeaux); color: var(--cream); }
+  .cards-empty { margin-top: 34px; text-align: center; color: var(--ink-soft); font-family: var(--serif); font-style: italic; }
   .collection-card {
     padding: 0 0 18px;
-    background: rgba(250,244,234,0.06);
-    border: 1px solid rgba(232,204,138,0.2);
+    background: rgba(255,255,255,0.6);
+    border: 1px solid rgba(121,70,32,0.2);
     transition: opacity 0.25s ease, transform 0.25s ease;
   }
   .collection-card:nth-child(n + 4) { display: none; }
@@ -360,8 +381,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(155deg, rgba(232,204,138,0.14), rgba(74,42,18,0.35));
-    border-bottom: 1px solid rgba(232,204,138,0.2);
+    background: linear-gradient(155deg, rgba(241,232,216,0.6), rgba(201,162,75,0.12));
+    border-bottom: 1px solid rgba(121,70,32,0.16);
     position: relative;
     overflow: hidden;
   }
@@ -376,14 +397,14 @@
 
   .collection-card h3 {
     margin: 16px 14px 2px;
-    color: var(--cream);
+    color: var(--bordeaux-deep);
     font-family: var(--serif);
     font-size: 1.4rem;
     font-weight: 500;
   }
   .collection-card .card-price {
     margin: 14px 14px 0;
-    color: var(--gold-light);
+    color: var(--bordeaux);
     font-family: var(--sans);
     font-size: 0.92rem;
     letter-spacing: 0.02em;
@@ -397,8 +418,8 @@
   .collection-card .card-tags span {
     font-size: 0.68rem;
     letter-spacing: 0.03em;
-    color: rgba(250,244,234,0.6);
-    border: 1px solid rgba(232,204,138,0.25);
+    color: var(--ink-soft);
+    border: 1px solid rgba(121,70,32,0.24);
     padding: 3px 8px;
     border-radius: 999px;
   }
@@ -406,19 +427,19 @@
     display: inline-block;
     margin: 14px 14px 0;
     padding: 9px 16px;
-    border: 1px solid var(--gold-light);
-    background: var(--gold-light);
-    color: var(--bordeaux-deep);
+    border: 1px solid var(--bordeaux);
+    background: var(--bordeaux);
+    color: var(--cream);
     font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.04em;
     text-decoration: none;
   }
-  .collection-card .card-link:hover { background: var(--gold); border-color: var(--gold); }
+  .collection-card .card-link:hover { background: var(--bordeaux-deep); border-color: var(--bordeaux-deep); }
   .collection-empty {
     display: none;
     margin-top: 44px;
-    color: rgba(250,244,234,0.6);
+    color: var(--ink-soft);
     font-family: var(--serif);
     font-style: italic;
     font-size: 1.2rem;
@@ -427,12 +448,12 @@
 
   .collection-more {
     margin-top: 36px;
-    border: 1px solid rgba(232,204,138,0.5);
+    border: 1px solid var(--bordeaux);
     background: transparent;
-    color: var(--gold-light);
+    color: var(--bordeaux);
     cursor: pointer;
   }
-  .collection-more:hover { border-color: var(--gold-light); }
+  .collection-more:hover { background: var(--bordeaux); color: var(--cream); }
 
   .gallery-modal {
     z-index: 10;
@@ -509,8 +530,8 @@
   .catalog-guide-title + .catalog-guide { margin-top: 12px; }
   .catalog-guide-item {
     padding: 14px 12px;
-    border: 1px solid rgba(232,204,138,0.2);
-    background: rgba(250,244,234,0.06);
+    border: 1px solid rgba(232,204,138,0.25);
+    background: #633818;
   }
   .catalog-guide-item strong {
     display: block;
@@ -563,7 +584,9 @@
 
   @media (max-width: 720px) {
     .collection-grid { grid-template-columns: 1fr; max-width: 360px; margin-left: auto; margin-right: auto; }
+    .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
+  @media (max-width: 480px) { .cards-grid { grid-template-columns: 1fr; max-width: 360px; } }
 
   /* ---------- Process ---------- */
   .process {
@@ -688,6 +711,18 @@
   .selected-bouquet-preview.visible { display: flex; }
   .selected-bouquet-preview img { width: 72px; height: 72px; object-fit: cover; }
   .selected-bouquet-preview p { color: var(--ink-soft); font-size: 0.82rem; }
+  .selected-card-preview {
+    display: none;
+    align-items: center;
+    gap: 14px;
+    margin-top: 14px;
+    padding: 10px;
+    border: 1px solid rgba(121,70,32,0.25);
+    background: rgba(255,255,255,0.3);
+  }
+  .selected-card-preview.visible { display: flex; }
+  .selected-card-preview img { width: 72px; height: 72px; object-fit: cover; }
+  .selected-card-preview p { color: var(--ink-soft); font-size: 0.82rem; }
   @media (max-width: 560px) { .order-form { padding: 24px 18px; } .order-form-grid { grid-template-columns: 1fr; } .order-form .form-full { grid-column: auto; } }
 
   /* ---------- Menus déroulants personnalisés ---------- */
@@ -865,6 +900,7 @@
   .admin-product h3 { color: var(--bordeaux); font-family: var(--serif); font-size: 1.3rem; }
   .admin-product p { color: var(--ink-soft); font-size: .9rem; }
   .admin-product .admin-actions { margin: 12px 14px 0; }
+  .admin-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
   .admin-story-preview { display: none; width: 150px; height: 150px; margin-top: 10px; object-fit: cover; border: 1px solid rgba(121,70,32,0.25); }
   .admin-story-preview.visible { display: block; }
   .admin-panel select { width: 100%; padding: 11px; border: 1px solid rgba(121,70,32,0.3); background: white; color: var(--ink); font: inherit; }
@@ -892,6 +928,7 @@
   <ul class="nav-links" id="navigation">
     <li><a href="#histoire">L'histoire</a></li>
     <li><a href="#collection">Collection</a></li>
+    <li><a href="#cartes">Cartes</a></li>
     <li><a href="#commande">Commander</a></li>
     <li><a href="#contact">Contact</a></li>
     <li><a class="nav-admin" id="open-admin" href="#admin-space">Espace créatrice</a></li>
@@ -975,6 +1012,21 @@
         <div class="admin-catalog" id="admin-occasion-list"></div>
       </div>
       <div class="admin-panel">
+        <h2 id="admin-card-form-title">Ajouter une carte</h2>
+        <form id="admin-card-form">
+          <input id="admin-card-id" type="hidden">
+          <input id="admin-card-image" type="hidden">
+          <div class="admin-form-grid">
+            <label>Nom de la carte<input id="admin-card-name" required placeholder="Un mot doux"></label>
+            <label>Photo de la carte<input id="admin-card-image-file" type="file" accept="image/*"><img class="admin-image-preview" id="admin-card-image-preview" alt="Aperçu de la carte"></label>
+            <label class="admin-full">Message ou description<input id="admin-card-message" placeholder="Une attention à glisser avec le bouquet"></label>
+          </div>
+          <div class="admin-actions"><button class="admin-action" type="submit">Enregistrer la carte</button><button class="admin-action secondary" id="admin-card-cancel" type="button">Annuler</button></div>
+        </form>
+        <p class="admin-notice admin-success admin-hidden" id="admin-card-success" role="status"></p>
+        <div class="admin-catalog" id="admin-card-list"></div>
+      </div>
+      <div class="admin-panel">
         <h2 id="admin-form-title">Ajouter un bouquet</h2>
         <form id="admin-product-form">
           <input id="admin-product-id" type="hidden">
@@ -1027,6 +1079,7 @@
 
 <section class="section-deep collection" id="collection">
   <div class="wrap">
+    <div class="collection-header">
     <h2 class="collection-title">Les bouquets Shané</h2>
     <p class="collection-note">Chaque bouquet est façonné à la main en satin. Découvrez les tailles, prix et occasions directement dans notre catalogue, puis personnalisez votre création.</p>
 
@@ -1043,6 +1096,7 @@
       <div class="catalog-guide-item"><strong>Saint-Valentin</strong></div>
       <div class="catalog-guide-item"><strong>Mariage</strong></div>
       <div class="catalog-guide-item"><strong>Juste parce que...</strong></div>
+    </div>
     </div>
 
     <h3 class="creations-title">NOS CRÉATIONS</h3>
@@ -1156,6 +1210,15 @@
   <p id="details-content"></p>
 </dialog>
 
+<section class="cards-section" id="cartes">
+  <div class="wrap">
+    <h2>Les cartes à glisser avec vos bouquets</h2>
+    <p class="cards-note">Ajoutez un petit mot à votre création : choisissez une carte et nous la préparerons avec votre bouquet.</p>
+    <div class="cards-grid" id="cards-grid"></div>
+    <p class="cards-empty" id="cards-empty">Nos cartes personnalisées arrivent bientôt.</p>
+  </div>
+</section>
+
 <section class="section-cream" id="commande">
   <div class="wrap">
     <h2>Comment commander votre bouquet</h2>
@@ -1209,6 +1272,13 @@
           <div class="selected-bouquet-preview" id="selected-bouquet-preview">
             <img id="selected-bouquet-image" src="" alt="Bouquet sélectionné">
             <p id="selected-bouquet-label"></p>
+          </div>
+        </label>
+        <label class="form-full">Carte à joindre au bouquet
+          <select name="card" id="order-card"><option value="">Aucune carte pour le moment</option></select>
+          <div class="selected-card-preview" id="selected-card-preview">
+            <img id="selected-card-image" src="" alt="Carte sélectionnée">
+            <p id="selected-card-label"></p>
           </div>
         </label>
       </div>
@@ -1353,7 +1423,17 @@
   const adminStoryAlt = document.getElementById('admin-story-alt');
   const adminStorySuccess = document.getElementById('admin-story-success');
   const storyImage = document.getElementById('story-image');
-  let pendingDelete = null; // { type: 'product' | 'size' | 'occasion', id }
+  const adminCardForm = document.getElementById('admin-card-form');
+  const adminCardList = document.getElementById('admin-card-list');
+  const adminCardSuccess = document.getElementById('admin-card-success');
+  const adminCardImageFile = document.getElementById('admin-card-image-file');
+  const adminCardImage = document.getElementById('admin-card-image');
+  const adminCardImagePreview = document.getElementById('admin-card-image-preview');
+  const cardsGrid = document.getElementById('cards-grid');
+  const cardsEmpty = document.getElementById('cards-empty');
+  const orderCard = document.getElementById('order-card');
+  let currentCards = [];
+  let pendingDelete = null;
   let currentProducts = [];
   const storyDefault = { image: storyImage.getAttribute('src'), alt: storyImage.getAttribute('alt') };
   const adminDefaults = Array.from(document.querySelectorAll('#collection-grid .collection-card')).map((card, index) => ({
@@ -1370,9 +1450,10 @@
   const showStorySuccess = (message) => { adminStorySuccess.textContent = message; adminStorySuccess.classList.remove('admin-hidden'); window.setTimeout(() => adminStorySuccess.classList.add('admin-hidden'), 4500); };
   const applyStory = (story) => { storyImage.src = story.image; storyImage.alt = story.alt; adminStoryImage.value = story.image; adminStoryAlt.value = story.alt; adminStoryPreview.src = story.image; adminStoryPreview.classList.add('visible'); };
 
-  // ---------- Confirmation de suppression, stylisée, réutilisée pour bouquets/tailles/occasions ----------
+  // ---------- Confirmation de suppression, stylisée, réutilisée dans l'espace créatrice ----------
   const confirmCopy = {
     product: { title: 'Supprimer ce bouquet ?', text: 'Cette création sera retirée de votre espace et de la collection.' },
+    card: { title: 'Supprimer cette carte ?', text: 'Cette carte sera retirée de votre espace et de la galerie publique.' },
     size: { title: 'Supprimer cette taille ?', text: 'Cette taille sera retirée de votre espace et du catalogue public.' },
     occasion: { title: 'Supprimer cette occasion ?', text: 'Cette occasion sera retirée de votre espace et du catalogue public.' }
   };
@@ -1394,6 +1475,31 @@
   }
   async function resetStorySetting() {
     return supabaseClient.from('site_settings').delete().eq('key', 'story_bouquet');
+  }
+
+  async function loadCards() {
+    const { data, error } = await supabaseClient.from('site_settings').select('value').eq('key', 'bouquet_cards').maybeSingle();
+    currentCards = (!error && Array.isArray(data?.value)) ? data.value : [];
+    renderPublicCards();
+    renderAdminCards();
+    return currentCards;
+  }
+  async function saveCards() {
+    return supabaseClient.from('site_settings').upsert({ key: 'bouquet_cards', value: currentCards });
+  }
+  function renderPublicCards() {
+    cardsGrid.innerHTML = currentCards.map((card) => `<article class="card-design">
+      <img src="${escapeHtml(card.image)}" alt="${escapeHtml(card.name)}" loading="lazy">
+      <h3>${escapeHtml(card.name)}</h3>
+      ${card.message ? `<p>${escapeHtml(card.message)}</p>` : ''}
+      <button type="button" data-card-select="${escapeHtml(card.id)}">Choisir cette carte</button>
+    </article>`).join('');
+    cardsEmpty.hidden = currentCards.length > 0;
+    orderCard.innerHTML = '<option value="">Sans carte</option>' + currentCards.map((card) => `<option value="${escapeHtml(card.name)}${card.message ? ` - ${escapeHtml(card.message)}` : ''}">${escapeHtml(card.name)}</option>`).join('');
+    if (cardSelectUI) cardSelectUI.sync();
+  }
+  function renderAdminCards() {
+    adminCardList.innerHTML = currentCards.map((card) => `<article class="admin-product admin-card"><img src="${escapeHtml(card.image)}" alt="${escapeHtml(card.name)}"><h3>${escapeHtml(card.name)}</h3><p>${escapeHtml(card.message || 'Aucun message associé.')}</p><div class="admin-actions"><button class="admin-action" data-card-edit="${escapeHtml(card.id)}" type="button">Modifier</button><button class="admin-action secondary" data-card-delete="${escapeHtml(card.id)}" type="button">Supprimer</button></div></article>`).join('');
   }
 
   const renderStoryEditor = async () => {
@@ -1451,6 +1557,7 @@
       adminPanel.classList.remove('admin-hidden');
       adminLogout.classList.remove('admin-hidden');
       await loadProducts();
+      await loadCards();
       await renderStoryEditor();
       renderAdminCatalog();
       renderAdminSizes();
@@ -1525,6 +1632,75 @@
     adminStoryImageFile.value = '';
     showStorySuccess("L'image d'origine a été restaurée.");
   });
+  const resetCardForm = () => {
+    adminCardForm.reset();
+    document.getElementById('admin-card-id').value = '';
+    adminCardImage.value = '';
+    adminCardImagePreview.removeAttribute('src');
+    adminCardImagePreview.classList.remove('visible');
+    document.getElementById('admin-card-form-title').textContent = 'Ajouter une carte';
+  };
+  const showCardSuccess = (message) => {
+    adminCardSuccess.textContent = message;
+    adminCardSuccess.classList.remove('admin-hidden');
+    window.setTimeout(() => adminCardSuccess.classList.add('admin-hidden'), 4500);
+  };
+  adminCardImageFile.addEventListener('change', () => {
+    const [file] = adminCardImageFile.files;
+    if (!file) return;
+    if (!file.type.startsWith('image/')) { adminCardImageFile.value = ''; return; }
+    const reader = new FileReader();
+    reader.addEventListener('load', () => { adminCardImage.value = reader.result; adminCardImagePreview.src = reader.result; adminCardImagePreview.classList.add('visible'); });
+    reader.readAsDataURL(file);
+  });
+  adminCardForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const id = document.getElementById('admin-card-id').value;
+    const file = adminCardImageFile.files[0];
+    let imageUrl = adminCardImage.value;
+    if (!imageUrl) { adminCardImageFile.focus(); return; }
+    if (file) {
+      const filePath = `card-${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '-')}`;
+      const { error: uploadError } = await supabaseClient.storage.from('product-images').upload(filePath, file, { upsert: false });
+      if (uploadError) { showCardSuccess(`La photo n'a pas pu être envoyée : ${uploadError.message}`); return; }
+      imageUrl = supabaseClient.storage.from('product-images').getPublicUrl(filePath).data.publicUrl;
+    }
+    const card = {
+      id: id || crypto.randomUUID(),
+      name: document.getElementById('admin-card-name').value.trim(),
+      image: imageUrl,
+      message: document.getElementById('admin-card-message').value.trim()
+    };
+    currentCards = id ? currentCards.map((item) => item.id === id ? card : item) : [...currentCards, card];
+    const { error } = await saveCards();
+    if (error) {
+      await loadCards();
+      showCardSuccess(`L'enregistrement a échoué : ${error.message}`);
+      return;
+    }
+    renderPublicCards();
+    renderAdminCards();
+    resetCardForm();
+    showCardSuccess(id ? 'La carte a bien été modifiée.' : 'La carte a bien été ajoutée.');
+  });
+  document.getElementById('admin-card-cancel').addEventListener('click', resetCardForm);
+  adminCardList.addEventListener('click', (event) => {
+    const edit = event.target.closest('[data-card-edit]');
+    const remove = event.target.closest('[data-card-delete]');
+    if (edit) {
+      const card = currentCards.find((item) => item.id === edit.dataset.cardEdit);
+      if (!card) return;
+      document.getElementById('admin-card-id').value = card.id;
+      document.getElementById('admin-card-name').value = card.name;
+      document.getElementById('admin-card-message').value = card.message || '';
+      adminCardImage.value = card.image;
+      adminCardImagePreview.src = card.image;
+      adminCardImagePreview.classList.add('visible');
+      document.getElementById('admin-card-form-title').textContent = 'Modifier une carte';
+      adminCardForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    if (remove) openDeleteConfirm('card', remove.dataset.cardDelete);
+  });
   adminProductForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!adminImageValue.value) { adminImageFile.focus(); return; }
@@ -1591,6 +1767,15 @@
       adminConfirm.close();
       renderAdminCatalog();
       showAdminSuccess('Le bouquet a bien été supprimé.');
+    } else if (type === 'card') {
+      currentCards = currentCards.filter((card) => String(card.id) !== String(id));
+      const { error } = await saveCards();
+      adminConfirmDelete.disabled = false;
+      if (error) { adminConfirm.close(); pendingDelete = null; showCardSuccess(`La suppression a échoué : ${error.message}`); return; }
+      adminConfirm.close();
+      renderAdminCards();
+      renderPublicCards();
+      showCardSuccess('La carte a bien été supprimée.');
     } else if (type === 'size') {
       const { error } = await supabaseClient.from('sizes').delete().eq('id', id);
       adminConfirmDelete.disabled = false;
@@ -1615,9 +1800,37 @@
   const orderForm = document.getElementById('order-form');
   const sizeSelectUI = createCustomSelect(orderForm.elements.size);
   const occasionSelectUI = createCustomSelect(orderForm.elements.occasion);
+  const cardSelectUI = createCustomSelect(orderCard);
   const selectedBouquetPreview = document.getElementById('selected-bouquet-preview');
   const selectedBouquetImage = document.getElementById('selected-bouquet-image');
   const selectedBouquetLabel = document.getElementById('selected-bouquet-label');
+  const selectedCardPreview = document.getElementById('selected-card-preview');
+  const selectedCardImage = document.getElementById('selected-card-image');
+  const selectedCardLabel = document.getElementById('selected-card-label');
+  const getSelectedCard = () => currentCards.find((card) => orderCard.value === `${card.name}${card.message ? ` - ${card.message}` : ''}`);
+  const syncSelectedCardPreview = () => {
+    const card = getSelectedCard();
+    selectedCardPreview.classList.toggle('visible', Boolean(card));
+    if (!card) {
+      selectedCardImage.removeAttribute('src');
+      selectedCardLabel.textContent = '';
+      return;
+    }
+    selectedCardImage.src = card.image;
+    selectedCardImage.alt = `Carte sélectionnée : ${card.name}`;
+    selectedCardLabel.textContent = card.name + (card.message ? ` - ${card.message}` : '');
+  };
+  orderCard.addEventListener('change', syncSelectedCardPreview);
+  cardsGrid.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-card-select]');
+    if (!button) return;
+    const card = currentCards.find((item) => item.id === button.dataset.cardSelect);
+    if (!card) return;
+    orderCard.value = `${card.name}${card.message ? ` - ${card.message}` : ''}`;
+    cardSelectUI.sync();
+    syncSelectedCardPreview();
+    orderForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 
   // ---------- Catalogue éditable : tailles & prix / occasions (Supabase) ----------
   const defaultSizes = [
@@ -1815,9 +2028,11 @@
       `Occasion : ${formData.get('occasion')}`,
       `Taille souhaitée : ${formData.get('size')}`,
       `Bouquet choisi : ${selectedBouquetLabel.textContent || 'Création sur mesure'}`,
+      `Carte à joindre : ${formData.get('card') || 'Aucune'}`,
       `Personnalisation : ${formData.get('details') || 'À préciser ensemble'}`,
       '',
       `Photo du bouquet : ${selectedBouquetImage.src}`,
+      ...(getSelectedCard() ? [`Photo de la carte : ${getSelectedCard().image}`] : []),
       '',
       'Merci, je reste disponible pour échanger sur les détails.',
       '',
@@ -1826,6 +2041,7 @@
     window.open(`https://wa.me/2290141754119?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
   });
   loadProducts();
+  loadCards();
   loadSizes();
   loadOccasions();
 </script>
