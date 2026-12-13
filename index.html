@@ -1377,6 +1377,20 @@
   .card-design button { margin:14px 4px 0; padding:10px 16px; border:0; border-radius:6px; background:#520000; color:#fff; font:500 .9rem var(--sans); cursor:pointer; }
   .card-design button:hover { background:#3d0000; }
   .cards-empty { max-width:420px; margin:30px auto 0; padding:24px; border:1px solid #e7ddd0; border-radius:12px; background:#fff; color:#6b5555; text-align:center; }
+  .story { grid-template-columns:minmax(0,5fr) minmax(0,6fr); }
+  .story .story-image { grid-column:1; grid-row:1; }
+  .story-copy { grid-column:2; grid-row:1; min-width:0; }
+  .story-copy .eyebrow { display:block; margin-bottom:18px; text-align:left; }
+  .story-copy .moments { margin-top:0; }
+  @media (max-width:720px) {
+    .story { grid-template-columns:minmax(0,1fr); gap:24px; padding-left:0; padding-right:0; text-align:center; }
+    .story .story-image { grid-column:1; grid-row:auto; width:min(250px,70vw); max-width:100%; margin:0 auto; justify-self:center; }
+    .story .story-copy { grid-column:1; grid-row:auto; width:100%; }
+    .story-copy .eyebrow { margin:0 0 16px; text-align:center !important; }
+    .story-copy .moments { grid-template-columns:1fr; max-width:620px; margin:0 auto; }
+    .story-copy .moment { padding:18px 16px; font-size:.9rem; line-height:1.45; }
+    .story-copy .moment::before { margin-bottom:6px; font-size:1.1rem; }
+  }
 </style>
 </head>
 <body>
@@ -1567,10 +1581,12 @@
 
 <section class="section-cream" id="histoire">
   <div class="wrap story">
-    <p class="eyebrow">Notre histoire</p>
     <img class="story-image" id="story-image" src="f172ae6da9cb72109174d9fa738cc94e.jpg" alt="Bouquet de roses en satin aux tons nacrés" loading="lazy">
-    <div class="moments">
-      <p class="moment" data-title="Notre envie">Shané est née de cette envie de transformer les émotions en souvenirs durables. Chaque bouquet est façonné à la main avec patience, délicatesse et attention, pour créer bien plus qu'une composition florale : une attention unique, pensée spécialement pour quelqu'un.</p>
+    <div class="story-copy">
+      <p class="eyebrow">Notre histoire</p>
+      <div class="moments">
+        <p class="moment" data-title="Notre envie">Shané est née de cette envie de transformer les émotions en souvenirs durables. Chaque bouquet est façonné à la main avec patience, délicatesse et attention, pour créer bien plus qu'une composition florale : une attention unique, pensée spécialement pour quelqu'un.</p>
+      </div>
     </div>
   </div>
 </section>
